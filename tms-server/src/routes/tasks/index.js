@@ -68,4 +68,16 @@ router.post('/', async (req, res, next) => {
   }
 });
 
+// Sprint 1, Student C (T5): GET /api/tasks - List all tasks
+router.get('/', async (req, res, next) => {
+  try {
+    // Find every task document in the Tasks collection
+    const tasks = await Task.find();
+    return res.status(200).json(tasks);
+  } catch (error) {
+    // Anything unexpected goes to the shared error handler (500)
+    next(error);
+  }
+});
+
 module.exports = router;
