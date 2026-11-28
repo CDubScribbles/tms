@@ -8,6 +8,15 @@ var app = require('../src/app');
 var debug = require('debug')('ets-server:server');
 var http = require('http');
 
+// TMS Week 6 (database setup): load MONGODB_URI from the git-ignored .env file
+// and connect to MongoDB Atlas when the real server starts (tests never load this file)
+require('dotenv').config();
+var mongoose = require('mongoose');
+
+mongoose.connect(process.env.MONGODB_URI)
+  .then(function () { console.log('Connected to MongoDB Atlas'); })
+  .catch(function (err) { console.error('MongoDB connection error:', err.message); });
+
 /**
  * Get port from environment and store in Express.
  */

@@ -42,3 +42,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# TMS setup (Week 6): database credentials live in .env and must never be committed
+.env
