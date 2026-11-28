@@ -14,7 +14,7 @@ const { notFoundHandler, errorHandler } = require('./error-handler');
 
 // Importing the index router
 const indexRouter = require('./routes/index');
-
+const tasksRouter = require('./routes/tasks');
 // Variable declaration for the express app
 let app = express();
 
@@ -34,6 +34,7 @@ app.use(cookieParser());
 
 // Routing configuration
 app.use('/api', indexRouter);
+app.use('/api/tasks', tasksRouter);
 
 // Use the error handling middleware
 app.use(notFoundHandler);
