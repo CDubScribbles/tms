@@ -80,4 +80,32 @@ router.get('/', async (req, res, next) => {
   }
 });
 
+// Sprint 1, Student B: GET /api/tasks/:id - Read a task by ID
+router.get('/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    // Check that the ID is a valid MongoDB ObjectId
+    if (!/^[0-9a-fA-F]{24}$/.test(id)) {
+      return res.status(400).json({
+        message: 'Invalid task ID.'
+      });
+    }
+
+    // Find the task using its ID
+    const task = await Task.findById(id);
+
+    // Return 404 if the task does not exist
+    if (!task) {
+      return res.status(404).json({
+        message: 'Task not found.'
+      });
+    }
+
+    return res.status(200).json(task);
+  } catch (error) {
+    next(error);
+  }
+});
+
 module.exports = router;
