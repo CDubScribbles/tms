@@ -254,4 +254,35 @@ router.put('/:id', async (req, res, next) => {
   }
 });
 
+
+// Sprint 2, Student B: DELETE /api/tasks/:id - Delete a task
+router.delete('/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    // Check that the ID is a valid MongoDB ObjectId
+    if (!/^[0-9a-fA-F]{24}$/.test(id)) {
+      return res.status(400).json({
+        message: 'Invalid task ID.'
+      });
+    }
+
+    // Find and delete the task using its ID
+    const deletedTask = await Task.findByIdAndDelete(id);
+
+    // Return 404 if the task does not exist
+    if (!deletedTask) {
+      return res.status(404).json({
+        message: 'Task not found.'
+      });
+    }
+
+    return res.status(200).json({
+      message: 'Task deleted successfully.'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 module.exports = router;

@@ -16,6 +16,8 @@ import { TaskReadComponent } from './tasks/task-read/task-read.component';
 import { TaskUpdateComponent } from './tasks/task-update/task-update.component';
 // Sprint 2, Student C: Search tasks
 import { TaskSearchComponent } from './tasks/task-search/task-search.component';
+// Sprint 2, Student B: Delete a task
+import { TaskDeleteComponent } from './tasks/task-delete/task-delete.component';
 
 export const routes: Routes = [
   {
@@ -46,5 +48,10 @@ export const routes: Routes = [
   {
     path: 'tasks/search',
     component: TaskSearchComponent
+  },
+  // Sprint 2, Student B: Delete a task
+  {
+    path: 'tasks/delete',
+    component: TaskDeleteComponent
   }
 ];
