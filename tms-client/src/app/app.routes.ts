@@ -1,3 +1,9 @@
+/**
+ * Sprint 2, Student C changes in this file (Clifford Smith, 12/06/2026):
+ *   1. Imported TaskSearchComponent.
+ *   2. Added the tasks/search route.
+ */
+
 import { Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { TaskCreateComponent } from './tasks/task-create/task-create.component';
@@ -5,6 +11,8 @@ import { TaskCreateComponent } from './tasks/task-create/task-create.component';
 import { TaskListComponent } from './tasks/task-list/task-list.component';
 // Sprint 1, Student B: Read task by ID
 import { TaskReadComponent } from './tasks/task-read/task-read.component';
+// Sprint 2, Student C: Search tasks
+import { TaskSearchComponent } from './tasks/task-search/task-search.component';
 
 export const routes: Routes = [
   {
@@ -24,5 +32,10 @@ export const routes: Routes = [
   {
     path: 'tasks/read',
     component: TaskReadComponent
+  },
+  // Sprint 2, Student C: Search tasks page
+  {
+    path: 'tasks/search',
+    component: TaskSearchComponent
   }
 ];
