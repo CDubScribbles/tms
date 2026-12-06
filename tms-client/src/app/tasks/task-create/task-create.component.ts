@@ -8,6 +8,7 @@
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-task-create',
@@ -108,7 +109,7 @@ export class TaskCreateComponent {
       ...(formValue.dueDate ? { dueDate: formValue.dueDate } : {})
     };
 
-    this.http.post('/api/tasks', task).subscribe({
+    this.http.post(`${environment.apiBaseUrl}/api/tasks`, task).subscribe({
       next: () => {
         this.successMessage = 'Task created successfully!';
         this.taskForm.reset();

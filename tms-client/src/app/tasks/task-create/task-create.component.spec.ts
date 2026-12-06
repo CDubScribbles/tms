@@ -11,7 +11,7 @@ import {
   provideHttpClientTesting,
   HttpTestingController
 } from '@angular/common/http/testing';
-
+import { environment } from '../../../environments/environment';
 import { TaskCreateComponent } from './task-create.component';
 
 describe('TaskCreateComponent', () => {
@@ -59,7 +59,7 @@ describe('TaskCreateComponent', () => {
     component.onSubmit();
 
     expect(component.taskForm.invalid).toBeTrue();
-    httpMock.expectNone('/api/tasks');
+    httpMock.expectNone(`${environment.apiBaseUrl}/api/tasks`);
   });
 
   /**
@@ -82,7 +82,7 @@ describe('TaskCreateComponent', () => {
 
     component.onSubmit();
 
-    const request = httpMock.expectOne('/api/tasks');
+    const request = httpMock.expectOne(`${environment.apiBaseUrl}/api/tasks`);
 
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual(validTask);

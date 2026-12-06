@@ -9,6 +9,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
+import { environment } from '../../../environments/environment';
 
 interface Task {
   _id: string;
@@ -127,7 +128,7 @@ export class TaskUpdateComponent implements OnInit {
     this.taskFound = false;
     this.errorMessage = '';
 
-    this.http.get<Task>(`/api/tasks/${this.taskId}`).subscribe({
+    this.http.get<Task>(`${environment.apiBaseUrl}/api/tasks/${this.taskId}`).subscribe({
       next: (task) => {
         this.taskForm.patchValue({
           title: task.title,
@@ -169,7 +170,7 @@ export class TaskUpdateComponent implements OnInit {
       ...(formValue.dueDate ? { dueDate: formValue.dueDate } : {})
     };
 
-    this.http.put(`/api/tasks/${this.taskId}`, updatedTask).subscribe({
+    this.http.put(`${environment.apiBaseUrl}/api/tasks/${this.taskId}`, updatedTask).subscribe({
       next: () => {
         this.successMessage = 'Task updated successfully!';
         this.isSaving = false;

@@ -12,7 +12,7 @@ import {
   HttpTestingController
 } from '@angular/common/http/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
-
+import { environment } from '../../../environments/environment';
 import { TaskUpdateComponent } from './task-update.component';
 
 describe('TaskUpdateComponent', () => {
@@ -56,7 +56,7 @@ describe('TaskUpdateComponent', () => {
     fixture.detectChanges();
 
     // Respond to the initial GET request made by ngOnInit.
-    const request = httpMock.expectOne(`/api/tasks/${taskId}`);
+    const request = httpMock.expectOne(`${environment.apiBaseUrl}/api/tasks/${taskId}`);
     expect(request.request.method).toBe('GET');
     request.flush(existingTask);
 
@@ -106,7 +106,7 @@ describe('TaskUpdateComponent', () => {
 
     component.onSubmit();
 
-    httpMock.expectNone(`/api/tasks/${taskId}`);
+    httpMock.expectNone(`${environment.apiBaseUrl}/api/tasks/${taskId}`);
   });
 
   /**
@@ -128,7 +128,7 @@ describe('TaskUpdateComponent', () => {
 
     component.onSubmit();
 
-    const request = httpMock.expectOne(`/api/tasks/${taskId}`);
+    const request = httpMock.expectOne(`${environment.apiBaseUrl}/api/tasks/${taskId}`);
 
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual({
