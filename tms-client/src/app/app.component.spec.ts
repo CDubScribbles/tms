@@ -55,7 +55,8 @@ describe('AppComponent', () => {
       '/tasks/read',
       '/tasks/search',
       '/tasks/delete',
-      '/projects' // Sprint 3, Student C
+      '/projects', // Sprint 3, Student C
+      '/projects/create'
     ]);
   });
 });

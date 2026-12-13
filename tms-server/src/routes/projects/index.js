@@ -45,6 +45,35 @@ router.get('/', async (req, res, next) => {
   }
 });
 
+
+// Sprint 3, Student B: GET /api/projects/:projectId - Read a project by ID
+router.get('/:projectId', async (req, res, next) => {
+  try {
+    const { projectId } = req.params;
+
+    // Make sure the project ID is a valid number
+    if (!/^\d+$/.test(projectId)) {
+      return next(createError(400, 'Invalid project ID.'));
+    }
+
+    // Find the project using its numeric projectId field
+    const project = await Project.findOne({
+      projectId: Number(projectId)
+    });
+
+    // Return 404 if the project does not exist
+    if (!project) {
+      return next(createError(404, 'Project not found.'));
+    }
+
+    return res.status(200).json(project);
+  } catch (error) {
+    // Send unexpected errors to the shared error handler
+    next(error);
+  }
+});
+
+
 // Sprint 3, Student A: POST /api/projects - Create a new project
 router.post('/', async (req, res, next) => {
   try {

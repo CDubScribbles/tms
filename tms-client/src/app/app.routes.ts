@@ -30,6 +30,8 @@ import { TaskDeleteComponent } from './tasks/task-delete/task-delete.component';
 import { ProjectListComponent } from './projects/project-list/project-list.component';
 // Sprint 3, Student A: Create a new project
 import { ProjectCreateComponent } from './projects/project-create/project-create.component';
+// Sprint 3, Student B: Read project by ID
+import { ProjectReadComponent } from './projects/project-read/project-read.component';
 // Week 8 fix: page shown for URLs that match no route
 import { NotFoundComponent } from './not-found/not-found.component';
 
@@ -77,6 +79,11 @@ export const routes: Routes = [
   {
     path: 'projects/create',
     component: ProjectCreateComponent
+  },
+  // Sprint 3, Student B: Read project by ID
+  {
+    path: 'projects/read',
+    component: ProjectReadComponent
   },
   // Week 8 fix: catch-all route; must stay LAST because routes are matched top to bottom
   {
