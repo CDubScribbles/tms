@@ -4,6 +4,8 @@
  *   1. Imported RouterLink for the feature links.
  *   2. Replaced the placeholder template.
  *   3. The existing server-message request is unchanged; it is now labeled "API status".
+ * Sprint 3, Student C (Clifford Smith, 12/12/2026):
+ *   4. Added a Projects link to the feature list.
  */
 
 import { Component } from '@angular/core';
@@ -29,6 +31,8 @@ import { environment } from '../../environments/environment';
       <li><a routerLink="/tasks/read">Read Task</a> &ndash; look up one task by its ID</li>
       <li><a routerLink="/tasks/search">Search Tasks</a> &ndash; find tasks by title, status, priority or project</li>
       <li><a routerLink="/tasks/delete">Delete Task</a> &ndash; remove a task by its ID, with a confirmation step</li>
+      <!-- Sprint 3, Student C -->
+      <li><a routerLink="/projects">Projects</a> &ndash; see every project with its start and end dates</li>
     </ul>
 
     <p class="api-status">

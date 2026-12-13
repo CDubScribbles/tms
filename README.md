@@ -27,7 +27,7 @@ You need Node.js and npm installed. The app also needs a MongoDB Atlas database.
 MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/<database-name>?retryWrites=true&w=majority
 ```
 
-The connection string for grading is supplied separately by the author (Cliff) in the Blackboard submission comments or by email. If you are not given one, you can use your own MongoDB Atlas cluster; the app creates the `tasks` collection automatically.
+The connection string for grading is supplied separately by the author (Cliff) in the Blackboard submission comments or by email. If you are not given one, you can use your own MongoDB Atlas cluster; MongoDB creates the `Tasks` and `Projects` collections the first time a record is saved to each.
 
 ## Running the project
 
@@ -66,6 +66,7 @@ Use the navigation bar at the top of every page.
 | Search Tasks | `/tasks/search` | Finds tasks by title, status, priority or project ID (at least one value is required) |
 | Update Task | `/tasks/update/:id` | Edits a task. Open it with the Edit link on the All Tasks page |
 | Delete Task | `/tasks/delete` | Deletes a task by ID after a confirmation step |
+| Projects | `/projects` | Lists every project with its ID, name, description, start date and end date |
 
 Copy a task ID from the All Tasks page to use on the Read and Delete pages. Any other URL shows a Page Not Found screen with a link back to Home.
 
@@ -80,6 +81,7 @@ Copy a task ID from the All Tasks page to use on the Read and Delete pages. Any 
 | GET | `/api/tasks/:id` | Read one task |
 | PUT | `/api/tasks/:id` | Update a task |
 | DELETE | `/api/tasks/:id` | Delete a task |
+| GET | `/api/projects` | List all projects |
 
 ## Running the tests
 

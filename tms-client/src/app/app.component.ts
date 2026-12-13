@@ -9,6 +9,9 @@
  *   4. Added a "skip to main content" link and aria-label for keyboard and screen-reader users.
  *   5. Replaced the starter inline styles with header, nav and footer styles (page content is styled in styles.css).
  *   6. Added currentYear so the footer year is not hard-coded.
+ *
+ * Sprint 3, Student C (Clifford Smith, 12/12/2026):
+ *   7. Added a Projects link to the navigation bar (to /projects).
  */
 
 import { Component } from '@angular/core';
@@ -32,6 +35,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
             <li><a routerLink="/tasks/read" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Read Task</a></li>
             <li><a routerLink="/tasks/search" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Search Tasks</a></li>
             <li><a routerLink="/tasks/delete" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Delete Task</a></li>
+            <!-- Sprint 3, Student C: link to the project list -->
+            <li><a routerLink="/projects" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Projects</a></li>
           </ul>
         </nav>
       </header>

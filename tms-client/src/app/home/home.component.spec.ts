@@ -1,6 +1,7 @@
 /**
  * Week 8 fix: added provideRouter([]) because the home page now has RouterLink feature links,
  * and added a test that the feature links are shown.
+ * Sprint 3, Student C (12/12/2026): the link test now also expects the Projects link.
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -35,6 +36,6 @@ describe('HomeComponent', () => {
   it('should show a link for each task feature', () => {
     const links = Array.from(fixture.nativeElement.querySelectorAll('.feature-list a'))
       .map((a: any) => a.getAttribute('href'));
-    expect(links).toEqual(['/tasks', '/tasks/create', '/tasks/read', '/tasks/search', '/tasks/delete']);
+    expect(links).toEqual(['/tasks', '/tasks/create', '/tasks/read', '/tasks/search', '/tasks/delete', '/projects']);
   });
 });

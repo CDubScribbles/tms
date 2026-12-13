@@ -4,6 +4,7 @@
  *   2. Replaced the starter-title check (the old "Welcome to the MEAN Stack Starter Project" heading is gone)
  *      with a check for the new project name in the header.
  *   3. Added a test that every task page has a working link in the navigation bar.
+ * Sprint 3, Student C (12/12/2026): the nav test now also expects the Projects link.
  */
 
 import { TestBed } from '@angular/core/testing';
@@ -53,7 +54,8 @@ describe('AppComponent', () => {
       '/tasks/create',
       '/tasks/read',
       '/tasks/search',
-      '/tasks/delete'
+      '/tasks/delete',
+      '/projects' // Sprint 3, Student C
     ]);
   });
 });

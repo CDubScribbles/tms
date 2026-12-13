@@ -6,6 +6,10 @@
  * Week 8 fix (Clifford Smith, 12/12/2026):
  *   3. Imported NotFoundComponent.
  *   4. Added a catch-all route ('**') at the end so an unknown URL shows a Page Not Found screen.
+ *
+ * Sprint 3, Student C (Clifford Smith, 12/12/2026):
+ *   5. Imported ProjectListComponent.
+ *   6. Added the projects route (above the catch-all route).
  */
 
 import { Routes } from '@angular/router';
@@ -22,6 +26,8 @@ import { TaskUpdateComponent } from './tasks/task-update/task-update.component';
 import { TaskSearchComponent } from './tasks/task-search/task-search.component';
 // Sprint 2, Student B: Delete a task
 import { TaskDeleteComponent } from './tasks/task-delete/task-delete.component';
+// Sprint 3, Student C: list all projects page
+import { ProjectListComponent } from './projects/project-list/project-list.component';
 // Week 8 fix: page shown for URLs that match no route
 import { NotFoundComponent } from './not-found/not-found.component';
 
@@ -59,6 +65,11 @@ export const routes: Routes = [
   {
     path: 'tasks/delete',
     component: TaskDeleteComponent
+  },
+  // Sprint 3, Student C: List all projects
+  {
+    path: 'projects',
+    component: ProjectListComponent
   },
   // Week 8 fix: catch-all route; must stay LAST because routes are matched top to bottom
   {

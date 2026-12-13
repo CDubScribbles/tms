@@ -15,6 +15,8 @@ const { notFoundHandler, errorHandler } = require('./error-handler');
 // Importing the index router
 const indexRouter = require('./routes/index');
 const tasksRouter = require('./routes/tasks');
+// Sprint 3, Student C: project routes
+const projectsRouter = require('./routes/projects');
 // Variable declaration for the express app
 let app = express();
 
@@ -35,6 +37,8 @@ app.use(cookieParser());
 // Routing configuration
 app.use('/api', indexRouter);
 app.use('/api/tasks', tasksRouter);
+// Sprint 3, Student C: mount the project routes at /api/projects
+app.use('/api/projects', projectsRouter);
 
 // Use the error handling middleware
 app.use(notFoundHandler);
