@@ -3,6 +3,11 @@
  * Author: Darwin Pena Cabrera
  * Date: 12/06/2026
  * Description: Component for updating existing tasks.
+ *
+ * Week 8 fix (Clifford Smith, 12/12/2026): the success message paragraph now has class="message-success"
+ * so styles.css can show it as a green box (it was unstyled plain text).
+ * Week 8 fix (error handling): when the API answers 409 on save (a task with this title already exists),
+ * show the API's own message instead of the generic "Unable to update the task."
  */
 
 import { Component, inject, OnInit } from '@angular/core';
@@ -81,7 +86,8 @@ interface Task {
     }
 
     @if (successMessage) {
-      <p>{{ successMessage }}</p>
+      <!-- Week 8 fix: class lets styles.css show this as a green success box -->
+      <p class="message-success">{{ successMessage }}</p>
     }
 
     @if (errorMessage) {
@@ -175,8 +181,12 @@ export class TaskUpdateComponent implements OnInit {
         this.successMessage = 'Task updated successfully!';
         this.isSaving = false;
       },
-      error: () => {
-        this.errorMessage = 'Unable to update the task.';
+      // Week 8 fix: the error callback now receives the error so a 409 duplicate-title message can be shown
+      error: (error) => {
+        this.errorMessage =
+          error.status === 409 && error.error?.message
+            ? error.error.message
+            : 'Unable to update the task.';
         this.isSaving = false;
       }
     });

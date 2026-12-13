@@ -150,4 +150,22 @@ describe('TaskUpdateComponent', () => {
     );
     expect(component.isSaving).toBeFalse();
   });
+
+  /**
+   * Test 5 (Week 8 fix): Duplicate title
+   * Verifies that a 409 response on save shows the API's own message and re-enables the button.
+   */
+  it('should show the API message when the new title already exists', () => {
+    component.taskForm.patchValue({ title: 'A title that is already used' });
+
+    component.onSubmit();
+
+    httpMock.expectOne(`${environment.apiBaseUrl}/api/tasks/${taskId}`).flush(
+      { message: 'A task with this title already exists.' },
+      { status: 409, statusText: 'Conflict' }
+    );
+
+    expect(component.errorMessage).toBe('A task with this title already exists.');
+    expect(component.isSaving).toBeFalse();
+  });
 });

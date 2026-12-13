@@ -1,4 +1,9 @@
+/**
+ * Week 8 fix: added provideRouter([]) because the home page now has RouterLink feature links,
+ * and added a test that the feature links are shown.
+ */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { HomeComponent } from './home.component';
 import { environment } from '../../environments/environment';
@@ -10,7 +15,8 @@ describe('HomeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HomeComponent, HttpClientTestingModule]
+      imports: [HomeComponent, HttpClientTestingModule],
+      providers: [provideRouter([])] // Week 8 fix: router providers for RouterLink
     })
     .compileComponents();
 
@@ -23,5 +29,12 @@ describe('HomeComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  // Week 8 fix: new test for the feature links
+  it('should show a link for each task feature', () => {
+    const links = Array.from(fixture.nativeElement.querySelectorAll('.feature-list a'))
+      .map((a: any) => a.getAttribute('href'));
+    expect(links).toEqual(['/tasks', '/tasks/create', '/tasks/read', '/tasks/search', '/tasks/delete']);
   });
 });

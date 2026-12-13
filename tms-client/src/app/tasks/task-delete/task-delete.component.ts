@@ -4,6 +4,9 @@
  * Author: Boyd Vigness
  * Date: 12/06/2026
  * Description: Component for deleting a task by ID.
+ *
+ * Week 8 fix (Clifford Smith, 12/12/2026): the success message paragraph now has class="message-success"
+ * so styles.css can show it as a green box (it was unstyled plain text).
  */
 
 import { Component, inject } from '@angular/core';
@@ -60,7 +63,8 @@ import { environment } from '../../../environments/environment';
     }
 
     @if (successMessage) {
-      <p>{{ successMessage }}</p>
+      <!-- Week 8 fix: class lets styles.css show this as a green success box -->
+      <p class="message-success">{{ successMessage }}</p>
     }
 
     @if (errorMessage) {

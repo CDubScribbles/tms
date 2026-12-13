@@ -3,10 +3,17 @@
  * Author: Clifford Smith
  * Date: 11/28/2026
  * Description: Component that lists all tasks (Sprint 1, Student C, T5).
+ *
+ * Week 8 fix (Clifford Smith, 12/12/2026), so every page can be reached by clicking:
+ *   1. Imported RouterLink.
+ *   2. Added a "New Task" button and a Task ID column (the Read and Delete pages need an ID).
+ *   3. Added an Actions column with an Edit link to the Update page (/tasks/update/:id).
  */
 
 import { Component, OnInit, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
+// Week 8 fix: RouterLink for the New Task button and the Edit links
+import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 
@@ -26,9 +33,12 @@ export interface Task {
 @Component({
   selector: 'app-task-list',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   template: `
     <h1>Tasks</h1>
+
+    <!-- Week 8 fix: shortcut to the Create page -->
+    <p><a routerLink="/tasks/create" class="button">New Task</a></p>
 
     @if (loading) {
       <p>Loading tasks...</p>
@@ -43,6 +53,9 @@ export interface Task {
             <th>Priority</th>
             <th>Due Date</th>
             <th>Project ID</th>
+            <!-- Week 8 fix: ID column and Actions column -->
+            <th>Task ID</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -53,6 +66,9 @@ export interface Task {
               <td>{{ task.priority }}</td>
               <td>{{ task.dueDate ? (task.dueDate | date: 'mediumDate') : '' }}</td>
               <td>{{ task.projectId }}</td>
+              <!-- Week 8 fix: show the ID (needed by Read and Delete) and link to the Update page -->
+              <td><code>{{ task._id }}</code></td>
+              <td><a [routerLink]="['/tasks/update', task._id]">Edit</a></td>
             </tr>
           }
         </tbody>

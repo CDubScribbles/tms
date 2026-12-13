@@ -1,17 +1,51 @@
+/**
+ * Week 8 fix (UI feedback: UI incomplete): replaced the starter "Main Content" placeholder with a real
+ * home page: a short description, links to every feature, and the API status line.
+ *   1. Imported RouterLink for the feature links.
+ *   2. Replaced the placeholder template.
+ *   3. The existing server-message request is unchanged; it is now labeled "API status".
+ */
+
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [],
+  // Week 8 fix: RouterLink added for the feature links
+  imports: [RouterLink],
   template: `
-    <h2>Main Content</h2>
-    <p>This is a basic layout for your MEAN stack project.</p>
-    <p><strong>Server message:</strong> {{ serverMessage }}</p>
+    <h1>Welcome to the Task Management System</h1>
+    <p>
+      Create, view, update, search and delete tasks. Pick a feature below to get started.
+    </p>
+
+    <h2>What you can do</h2>
+    <ul class="feature-list">
+      <li><a routerLink="/tasks">All Tasks</a> &ndash; see every task, with an Edit link on each row to update it</li>
+      <li><a routerLink="/tasks/create">Create Task</a> &ndash; add a new task</li>
+      <li><a routerLink="/tasks/read">Read Task</a> &ndash; look up one task by its ID</li>
+      <li><a routerLink="/tasks/search">Search Tasks</a> &ndash; find tasks by title, status, priority or project</li>
+      <li><a routerLink="/tasks/delete">Delete Task</a> &ndash; remove a task by its ID, with a confirmation step</li>
+    </ul>
+
+    <p class="api-status">
+      <strong>API status:</strong> {{ serverMessage || 'Checking the server...' }}
+    </p>
   `,
-  styles: ``
+  // Week 8 fix: small spacing rules for the feature list and status line
+  styles: `
+    .feature-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .api-status {
+      margin-top: 1.5rem;
+      color: #5b6579;
+    }
+  `
 })
 export class HomeComponent {
   serverMessage: string;

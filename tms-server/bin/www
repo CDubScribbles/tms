@@ -13,9 +13,19 @@ var http = require('http');
 require('dotenv').config();
 var mongoose = require('mongoose');
 
-mongoose.connect(process.env.MONGODB_URI)
-  .then(function () { console.log('Connected to MongoDB Atlas'); })
-  .catch(function (err) { console.error('MongoDB connection error:', err.message); });
+// Week 8 fix: if .env is missing, say exactly what to do instead of Mongoose's
+// cryptic "uri parameter to openUri() must be a string" error, and skip the connection attempt.
+// The server still starts, but any route that needs the database will return an error until
+// MONGODB_URI is set.
+if (!process.env.MONGODB_URI) {
+  console.error('MONGODB_URI is not set, so the server cannot connect to the database.');
+  console.error('Fix: create tms-server/.env (copy tms-server/.env.example) and add your MongoDB connection string.');
+  console.error('See "Database setup" in the root README.md, then restart the server.');
+} else {
+  mongoose.connect(process.env.MONGODB_URI)
+    .then(function () { console.log('Connected to MongoDB Atlas'); })
+    .catch(function (err) { console.error('MongoDB connection error:', err.message); });
+}
 
 /**
  * Get port from environment and store in Express.

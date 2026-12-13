@@ -1,10 +1,21 @@
+/**
+ * Week 8 fix: updated for the new header and navigation bar.
+ *   1. Added provideRouter([]) because the nav links (RouterLink) need the router in the test.
+ *   2. Replaced the starter-title check (the old "Welcome to the MEAN Stack Starter Project" heading is gone)
+ *      with a check for the new project name in the header.
+ *   3. Added a test that every task page has a working link in the navigation bar.
+ */
+
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      // Week 8 fix: router providers for the RouterLink directives in the nav
+      providers: [provideRouter([])]
     }).compileComponents();
   });
 
@@ -20,10 +31,29 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('ets-client');
   });
 
-  it('should render title', () => {
+  // Week 8 fix: replaces the old starter-heading test
+  it('should render the project name in the header', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Welcome to the MEAN Stack Starter Project');
+    expect(compiled.querySelector('.brand')?.textContent).toContain('Task Management System');
+  });
+
+  // Week 8 fix: new test for the navigation bar
+  it('should link to every task page in the navigation bar', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const links = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('nav a')
+    ).map((a) => a.getAttribute('href'));
+
+    expect(links).toEqual([
+      '/',
+      '/tasks',
+      '/tasks/create',
+      '/tasks/read',
+      '/tasks/search',
+      '/tasks/delete'
+    ]);
   });
 });

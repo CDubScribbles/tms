@@ -2,6 +2,10 @@
  * Sprint 2, Student C changes in this file (Clifford Smith, 12/06/2026):
  *   1. Imported TaskSearchComponent.
  *   2. Added the tasks/search route.
+ *
+ * Week 8 fix (Clifford Smith, 12/12/2026):
+ *   3. Imported NotFoundComponent.
+ *   4. Added a catch-all route ('**') at the end so an unknown URL shows a Page Not Found screen.
  */
 
 import { Routes } from '@angular/router';
@@ -18,6 +22,8 @@ import { TaskUpdateComponent } from './tasks/task-update/task-update.component';
 import { TaskSearchComponent } from './tasks/task-search/task-search.component';
 // Sprint 2, Student B: Delete a task
 import { TaskDeleteComponent } from './tasks/task-delete/task-delete.component';
+// Week 8 fix: page shown for URLs that match no route
+import { NotFoundComponent } from './not-found/not-found.component';
 
 export const routes: Routes = [
   {
@@ -53,5 +59,10 @@ export const routes: Routes = [
   {
     path: 'tasks/delete',
     component: TaskDeleteComponent
+  },
+  // Week 8 fix: catch-all route; must stay LAST because routes are matched top to bottom
+  {
+    path: '**',
+    component: NotFoundComponent
   }
 ];

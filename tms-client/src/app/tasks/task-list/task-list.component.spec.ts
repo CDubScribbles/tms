@@ -3,10 +3,15 @@
  * Author: Clifford Smith
  * Date: 11/28/2026
  * Description: Unit tests for the List Tasks component (Sprint 1, Student C, T5).
+ *
+ * Week 8 fix (Clifford Smith, 12/12/2026):
+ *   1. Added provideRouter([]) because the component now uses RouterLink.
+ *   2. Added a test that each row has an Edit link to the Update page.
  */
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router'; // Week 8 fix
 import {
   provideHttpClientTesting,
   HttpTestingController
@@ -29,7 +34,7 @@ describe('TaskListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TaskListComponent],
-      providers: [provideHttpClient(), provideHttpClientTesting()]
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] // Week 8 fix: router for RouterLink
     }).compileComponents();
 
     fixture = TestBed.createComponent(TaskListComponent);
@@ -68,5 +73,15 @@ describe('TaskListComponent', () => {
 
     const alert = fixture.nativeElement.querySelector('[role="alert"]');
     expect(alert.textContent).toContain('Unable to load tasks.');
+  });
+
+  // Test 4 (Week 8 fix): every row links to the Update page for its own task
+  it('should link each row to the Update page', () => {
+    httpMock.expectOne(url).flush(mockTasks);
+    fixture.detectChanges();
+
+    const links = fixture.nativeElement.querySelectorAll('tbody tr a');
+    expect(links.length).toBe(2);
+    expect(links[0].getAttribute('href')).toBe('/tasks/update/task1');
   });
 });

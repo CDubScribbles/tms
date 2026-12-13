@@ -3,12 +3,23 @@
  * Author: Darwin Pena Cabrera
  * Date: 11/28/2026
  * Description: Component for creating tasks.
+ *
+ * Week 8 fix (Clifford Smith, 12/12/2026): the success message paragraph now has class="message-success"
+ * so styles.css can show it as a green box (it was unstyled plain text).
+ * Week 8 fix (error handling): when the API answers 409 (a task with this title already exists),
+ * show the API's own message instead of the generic "Unable to create the task."
+ * Week 8 fix (keep unsaved input): the form is now saved to sessionStorage as the user types, restored when
+ * the page is opened again (for example after checking an ID on All Tasks), and cleared after a successful
+ * create or when the user clicks the new Clear Form button.
  */
 
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
+
+// Week 8 fix: sessionStorage key for the unsaved Create Task form (exported so the unit tests use the same key)
+export const CREATE_TASK_DRAFT_KEY = 'tms-create-task-draft';
 
 @Component({
   selector: 'app-task-create',
@@ -61,10 +72,16 @@ import { environment } from '../../../environments/environment';
       <button type="submit" [disabled]="taskForm.invalid">
         Create Task
       </button>
+
+      <!-- Week 8 fix: lets the user throw away the saved draft on purpose -->
+      <button type="button" class="secondary" (click)="clearForm()">
+        Clear Form
+      </button>
     </form>
 
     @if (successMessage) {
-      <p>{{ successMessage }}</p>
+      <!-- Week 8 fix: class lets styles.css show this as a green success box -->
+      <p class="message-success">{{ successMessage }}</p>
     }
 
     @if (errorMessage) {
@@ -88,6 +105,50 @@ export class TaskCreateComponent {
     dueDate: [''],
     projectId: [null as number | null, [Validators.required, Validators.min(1)]]
   });
+
+  // Week 8 fix: restore any saved draft when the page opens, then save the form after every change
+  constructor() {
+    const draft = this.readDraft();
+    if (draft) {
+      this.taskForm.patchValue(draft);
+    }
+    this.taskForm.valueChanges.subscribe(() => this.saveDraft());
+  }
+
+  // Week 8 fix: empties the form and removes the saved draft
+  clearForm(): void {
+    this.taskForm.reset();
+    this.clearDraft();
+    this.successMessage = '';
+    this.errorMessage = '';
+  }
+
+  // Week 8 fix: sessionStorage can be unavailable (for example in a locked-down browser), so every
+  // storage call is wrapped in try/catch and the form simply works without a draft if it fails.
+  private saveDraft(): void {
+    try {
+      sessionStorage.setItem(CREATE_TASK_DRAFT_KEY, JSON.stringify(this.taskForm.getRawValue()));
+    } catch {
+      // ignore: the draft just will not be saved
+    }
+  }
+
+  private readDraft(): Record<string, unknown> | null {
+    try {
+      const saved = sessionStorage.getItem(CREATE_TASK_DRAFT_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private clearDraft(): void {
+    try {
+      sessionStorage.removeItem(CREATE_TASK_DRAFT_KEY);
+    } catch {
+      // ignore
+    }
+  }
 
   onSubmit(): void {
     if (this.taskForm.invalid) {
@@ -113,9 +174,15 @@ export class TaskCreateComponent {
       next: () => {
         this.successMessage = 'Task created successfully!';
         this.taskForm.reset();
+        // Week 8 fix: reset() triggers a save of the empty form, so remove the draft after it
+        this.clearDraft();
       },
-      error: () => {
-        this.errorMessage = 'Unable to create the task.';
+      // Week 8 fix: the error callback now receives the error so a 409 duplicate-title message can be shown
+      error: (error) => {
+        this.errorMessage =
+          error.status === 409 && error.error?.message
+            ? error.error.message
+            : 'Unable to create the task.';
       }
     });
   }
