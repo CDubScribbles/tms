@@ -37,6 +37,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
             <li><a routerLink="/tasks/delete" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Delete Task</a></li>
             <!-- Sprint 3, Student C: link to the project list -->
             <li><a routerLink="/projects" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Projects</a></li>
+            <!-- Sprint 3, Student A: link to create a project -->
+            <li><a routerLink="/projects/create" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Create Project</a></li>
           </ul>
         </nav>
       </header>
