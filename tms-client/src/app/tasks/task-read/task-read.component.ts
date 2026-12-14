@@ -57,7 +57,8 @@ interface Task {
       <p><strong>Status:</strong> {{ task.status }}</p>
       <p><strong>Priority:</strong> {{ task.priority }}</p>
       <p><strong>Due Date:</strong>
-        {{ task.dueDate ? (task.dueDate | date: 'mediumDate') : 'None' }}
+        <!-- Sprint 3 integration: 'UTC' keeps the due date as entered (stored at midnight UTC; local time showed the day before in US time zones) -->
+        {{ task.dueDate ? (task.dueDate | date: 'mediumDate' : 'UTC') : 'None' }}
       </p>
       <p><strong>Project ID:</strong> {{ task.projectId }}</p>
       <p><strong>Task ID:</strong> {{ task._id }}</p>

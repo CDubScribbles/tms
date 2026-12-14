@@ -6,6 +6,8 @@
  *   3. The existing server-message request is unchanged; it is now labeled "API status".
  * Sprint 3, Student C (Clifford Smith, 12/12/2026):
  *   4. Added a Projects link to the feature list.
+ * Sprint 3 integration (Clifford Smith, 12/13/2026):
+ *   5. Added Create Project and Read Project links to the feature list.
  */
 
 import { Component } from '@angular/core';
@@ -33,6 +35,9 @@ import { environment } from '../../environments/environment';
       <li><a routerLink="/tasks/delete">Delete Task</a> &ndash; remove a task by its ID, with a confirmation step</li>
       <!-- Sprint 3, Student C -->
       <li><a routerLink="/projects">Projects</a> &ndash; see every project with its start and end dates</li>
+      <!-- Sprint 3 integration: links for the Create Project and Read Project pages -->
+      <li><a routerLink="/projects/create">Create Project</a> &ndash; add a new project</li>
+      <li><a routerLink="/projects/read">Read Project</a> &ndash; look up one project by its project ID</li>
     </ul>
 
     <p class="api-status">

@@ -64,7 +64,8 @@ export interface Task {
               <td>{{ task.title }}</td>
               <td>{{ task.status }}</td>
               <td>{{ task.priority }}</td>
-              <td>{{ task.dueDate ? (task.dueDate | date: 'mediumDate') : '' }}</td>
+              <!-- Sprint 3 integration: 'UTC' keeps the due date as entered (stored at midnight UTC; local time showed the day before in US time zones) -->
+              <td>{{ task.dueDate ? (task.dueDate | date: 'mediumDate' : 'UTC') : '' }}</td>
               <td>{{ task.projectId }}</td>
               <!-- Week 8 fix: show the ID (needed by Read and Delete) and link to the Update page -->
               <td><code>{{ task._id }}</code></td>
