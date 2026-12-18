@@ -38,6 +38,8 @@ import { environment } from '../../environments/environment';
       <!-- Sprint 3 integration: links for the Create Project and Read Project pages -->
       <li><a routerLink="/projects/create">Create Project</a> &ndash; add a new project</li>
       <li><a routerLink="/projects/read">Read Project</a> &ndash; look up one project by its project ID</li>
+      <!-- Sprint 4, Student A: link to the Update Project page -->
+      <li><a routerLink="/projects/update">Update Project</a> &ndash; find and update an existing project by its project ID</li>
     </ul>
 
     <p class="api-status">

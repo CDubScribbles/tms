@@ -37,6 +37,16 @@ describe('HomeComponent', () => {
   it('should show a link for each task feature', () => {
     const links = Array.from(fixture.nativeElement.querySelectorAll('.feature-list a'))
       .map((a: any) => a.getAttribute('href'));
-    expect(links).toEqual(['/tasks', '/tasks/create', '/tasks/read', '/tasks/search', '/tasks/delete', '/projects', '/projects/create', '/projects/read']);
+      expect(links).toEqual([
+        '/tasks',
+        '/tasks/create',
+        '/tasks/read',
+        '/tasks/search',
+        '/tasks/delete',
+        '/projects',
+        '/projects/create',
+        '/projects/read',
+        '/projects/update' // Sprint 4, Student A
+      ]);
   });
 });

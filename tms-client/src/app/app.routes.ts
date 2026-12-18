@@ -32,6 +32,8 @@ import { ProjectListComponent } from './projects/project-list/project-list.compo
 import { ProjectCreateComponent } from './projects/project-create/project-create.component';
 // Sprint 3, Student B: Read project by ID
 import { ProjectReadComponent } from './projects/project-read/project-read.component';
+// Sprint 4, Student A: Update an existing project
+import { ProjectUpdateComponent } from './projects/project-update/project-update.component';
 // Week 8 fix: page shown for URLs that match no route
 import { NotFoundComponent } from './not-found/not-found.component';
 
@@ -84,6 +86,11 @@ export const routes: Routes = [
   {
     path: 'projects/read',
     component: ProjectReadComponent
+  },
+  // Sprint 4, Student A: Update an existing project
+  {
+    path: 'projects/update',
+    component: ProjectUpdateComponent
   },
   // Week 8 fix: catch-all route; must stay LAST because routes are matched top to bottom
   {

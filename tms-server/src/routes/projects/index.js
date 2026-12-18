@@ -124,4 +124,76 @@ router.post('/', async (req, res, next) => {
   }
 });
 
+// Sprint 4, Student A: PUT /api/projects/:projectId - Update an existing project
+router.put('/:projectId', async (req, res, next) => {
+  try {
+    const { projectId } = req.params;
+
+    // Validate the project ID
+    if (!/^\d+$/.test(projectId)) {
+      return next(createError(400, 'Invalid project ID.'));
+    }
+
+    // Allow only fields that can be updated
+    const allowedFields = ['name', 'description', 'startDate', 'endDate'];
+    const fields = Object.keys(req.body || {});
+
+    if (
+      fields.length === 0 ||
+      fields.some(field => !allowedFields.includes(field))
+    ) {
+      return next(createError(400, 'Invalid project data.'));
+    }
+
+    // Find the existing project
+    const project = await Project.findOne({
+      projectId: Number(projectId)
+    });
+
+    if (!project) {
+      return next(createError(404, 'Project not found.'));
+    }
+
+    // Update only the fields provided
+    for (const field of fields) {
+      project[field] = req.body[field];
+    }
+
+    // Validate the required project name
+    if (typeof project.name !== 'string' || !project.name.trim()) {
+      return next(createError(400, 'Project name is required.'));
+    }
+
+    // Validate the start date
+    const start = new Date(project.startDate);
+
+    if (Number.isNaN(start.getTime())) {
+      return next(createError(400, 'Invalid start date.'));
+    }
+
+    // Validate the optional end date
+    if (project.endDate != null) {
+      const end = new Date(project.endDate);
+
+      if (Number.isNaN(end.getTime()) || end <= start) {
+        return next(createError(
+          400,
+          'End date must be valid and after start date.'
+        ));
+      }
+    }
+
+    const updatedProject = await project.save();
+
+    return res.status(200).json(updatedProject);
+  } catch (error) {
+    if (error.name === 'ValidationError' ||
+        error.name === 'CastError') {
+      return next(createError(400, error.message));
+    }
+
+    next(error);
+  }
+});
+
 module.exports = router;

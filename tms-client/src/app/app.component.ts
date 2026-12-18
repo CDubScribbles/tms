@@ -41,6 +41,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
             <li><a routerLink="/projects/create" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Create Project</a></li>
             <!-- Sprint 3 integration: Student B's Read Project page had a route but no nav link -->
             <li><a routerLink="/projects/read" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Read Project</a></li>
+            <!-- Sprint 4, Student A: Update an existing project -->
+            <li><a routerLink="/projects/update" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Update Project</a></li>
           </ul>
         </nav>
       </header>

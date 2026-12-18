@@ -57,7 +57,8 @@ describe('AppComponent', () => {
       '/tasks/delete',
       '/projects', // Sprint 3, Student C
       '/projects/create',
-      '/projects/read' // Sprint 3 integration: nav link for Student B's Read Project page
+      '/projects/read', // Sprint 3 integration: nav link for Student B's Read Project page
+      '/projects/update' // Sprint 4 integration: nav link for Student A's Update Project page
     ]);
   });
 });
