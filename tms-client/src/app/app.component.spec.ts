@@ -5,6 +5,7 @@
  *      with a check for the new project name in the header.
  *   3. Added a test that every task page has a working link in the navigation bar.
  * Sprint 3, Student C (12/12/2026): the nav test now also expects the Projects link.
+ * Sprint 4, Student C (12/19/2026): and the Search Projects link.
  */
 
 import { TestBed } from '@angular/core/testing';
@@ -58,7 +59,8 @@ describe('AppComponent', () => {
       '/projects', // Sprint 3, Student C
       '/projects/create',
       '/projects/read', // Sprint 3 integration: nav link for Student B's Read Project page
-      '/projects/update' // Sprint 4 integration: nav link for Student A's Update Project page
+      '/projects/update', // Sprint 4 integration: nav link for Student A's Update Project page
+      '/projects/search' // Sprint 4, Student C: nav link for the Search Projects page
     ]);
   });
 });

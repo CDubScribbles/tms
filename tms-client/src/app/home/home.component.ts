@@ -8,6 +8,8 @@
  *   4. Added a Projects link to the feature list.
  * Sprint 3 integration (Clifford Smith, 12/13/2026):
  *   5. Added Create Project and Read Project links to the feature list.
+ * Sprint 4, Student C (Clifford Smith, 12/19/2026):
+ *   6. Added a Search Projects link to the feature list.
  */
 
 import { Component } from '@angular/core';
@@ -40,6 +42,8 @@ import { environment } from '../../environments/environment';
       <li><a routerLink="/projects/read">Read Project</a> &ndash; look up one project by its project ID</li>
       <!-- Sprint 4, Student A: link to the Update Project page -->
       <li><a routerLink="/projects/update">Update Project</a> &ndash; find and update an existing project by its project ID</li>
+      <!-- Sprint 4, Student C: link to the Search Projects page -->
+      <li><a routerLink="/projects/search">Search Projects</a> &ndash; find projects by name</li>
     </ul>
 
     <p class="api-status">

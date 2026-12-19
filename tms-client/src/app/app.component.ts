@@ -12,6 +12,9 @@
  *
  * Sprint 3, Student C (Clifford Smith, 12/12/2026):
  *   7. Added a Projects link to the navigation bar (to /projects).
+ *
+ * Sprint 4, Student C (Clifford Smith, 12/19/2026):
+ *   8. Added a Search Projects link to the navigation bar (to /projects/search).
  */
 
 import { Component } from '@angular/core';
@@ -43,6 +46,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
             <li><a routerLink="/projects/read" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Read Project</a></li>
             <!-- Sprint 4, Student A: Update an existing project -->
             <li><a routerLink="/projects/update" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Update Project</a></li>
+            <!-- Sprint 4, Student C: Search projects by name -->
+            <li><a routerLink="/projects/search" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Search Projects</a></li>
           </ul>
         </nav>
       </header>

@@ -10,6 +10,10 @@
  * Sprint 3, Student C (Clifford Smith, 12/12/2026):
  *   5. Imported ProjectListComponent.
  *   6. Added the projects route (above the catch-all route).
+ *
+ * Sprint 4, Student C (Clifford Smith, 12/19/2026):
+ *   7. Imported ProjectSearchComponent.
+ *   8. Added the projects/search route (above the catch-all route).
  */
 
 import { Routes } from '@angular/router';
@@ -34,6 +38,8 @@ import { ProjectCreateComponent } from './projects/project-create/project-create
 import { ProjectReadComponent } from './projects/project-read/project-read.component';
 // Sprint 4, Student A: Update an existing project
 import { ProjectUpdateComponent } from './projects/project-update/project-update.component';
+// Sprint 4, Student C: Search projects by name
+import { ProjectSearchComponent } from './projects/project-search/project-search.component';
 // Week 8 fix: page shown for URLs that match no route
 import { NotFoundComponent } from './not-found/not-found.component';
 
@@ -91,6 +97,11 @@ export const routes: Routes = [
   {
     path: 'projects/update',
     component: ProjectUpdateComponent
+  },
+  // Sprint 4, Student C: Search projects by name
+  {
+    path: 'projects/search',
+    component: ProjectSearchComponent
   },
   // Week 8 fix: catch-all route; must stay LAST because routes are matched top to bottom
   {

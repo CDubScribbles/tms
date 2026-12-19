@@ -69,6 +69,7 @@ Use the navigation bar at the top of every page.
 | Projects | `/projects` | Lists every project with its ID, name, description, start date and end date |
 | Create Project | `/projects/create` | Adds a new project (project ID, name and start date are required; the end date is optional but must be after the start date) |
 | Read Project | `/projects/read` | Looks up one project by its project ID |
+| Search Projects | `/projects/search` | Finds projects by name (partial match, not case-sensitive; a name is required) |
 
 Copy a task ID from the All Tasks page to use on the Read and Delete pages. Any other URL shows a Page Not Found screen with a link back to Home.
 
@@ -84,6 +85,7 @@ Copy a task ID from the All Tasks page to use on the Read and Delete pages. Any 
 | PUT | `/api/tasks/:id` | Update a task |
 | DELETE | `/api/tasks/:id` | Delete a task |
 | GET | `/api/projects` | List all projects |
+| GET | `/api/projects/search` | Search projects by name (query string: `name`) |
 | GET | `/api/projects/:projectId` | Read one project by its numeric project ID |
 | POST | `/api/projects` | Create a project |
 

@@ -3,6 +3,7 @@
  * and added a test that the feature links are shown.
  * Sprint 3, Student C (12/12/2026): the link test now also expects the Projects link.
  * Sprint 3 integration (12/13/2026): and the Create Project and Read Project links.
+ * Sprint 4, Student C (12/19/2026): and the Search Projects link.
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -46,7 +47,8 @@ describe('HomeComponent', () => {
         '/projects',
         '/projects/create',
         '/projects/read',
-        '/projects/update' // Sprint 4, Student A
+        '/projects/update', // Sprint 4, Student A
+        '/projects/search' // Sprint 4, Student C
       ]);
   });
 });

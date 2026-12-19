@@ -6,6 +6,9 @@
  *
  * Sprint 3, Student C: GET /api/projects (list all projects).
  * Create and read project routes (Students A and B) are added to this same file.
+ *
+ * Sprint 4, Student C (Clifford Smith, 12/19/2026):
+ *   Added GET /api/projects/search (search projects by name), placed ABOVE GET /:projectId on purpose.
  */
 
 const express = require('express');
@@ -41,6 +44,33 @@ router.get('/', async (req, res, next) => {
     return res.status(200).json(projects);
   } catch (error) {
     // Anything unexpected goes to the shared error handler (500)
+    next(error);
+  }
+});
+
+
+// Sprint 4, Student C: GET /api/projects/search - Search projects by name
+// Query string: name (required; partial, case-insensitive match)
+// IMPORTANT: keep this route ABOVE GET /:projectId, or Express reads "search" as a project ID.
+router.get('/search', async (req, res, next) => {
+  try {
+    // String(... ?? '') turns a missing name into '' so a missing name and a blank name are handled the same way
+    const name = String(req.query.name ?? '').trim();
+
+    // The Group 1 TDD search story needs a value to search for, so reject an empty search
+    if (!name) {
+      throw createError(400, 'Provide a project name to search.');
+    }
+
+    // Escape regex characters so a name such as "a.b(" is searched as plain text
+    const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    // Partial, case-insensitive match on the project name.
+    // No matches is not an error: the caller gets 200 and an empty array.
+    const projects = await Project.find({ name: { $regex: escapedName, $options: 'i' } });
+    return res.status(200).json(projects);
+  } catch (error) {
+    // The 400 above and unexpected database errors (500) both go to the shared error handler
     next(error);
   }
 });
