@@ -4,6 +4,7 @@
  * Sprint 3, Student C (12/12/2026): the link test now also expects the Projects link.
  * Sprint 3 integration (12/13/2026): and the Create Project and Read Project links.
  * Sprint 4, Student C (12/19/2026): and the Search Projects link.
+ * Sprint 4 UI polish (12/19/2026): added a test for the Tasks and Projects cards.
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -50,5 +51,16 @@ describe('HomeComponent', () => {
         '/projects/update', // Sprint 4, Student A
         '/projects/search' // Sprint 4, Student C
       ]);
+  });
+
+  // Sprint 4 UI polish: new test for the two feature cards (five actions in each)
+  it('should show a Tasks card and a Projects card with five actions each', () => {
+    const headings = Array.from(fixture.nativeElement.querySelectorAll('.feature-card h2'))
+      .map((h: any) => h.textContent.trim());
+    expect(headings).toEqual(['Tasks', 'Projects']);
+
+    const cards = fixture.nativeElement.querySelectorAll('.feature-card');
+    expect(cards[0].querySelectorAll('a.action').length).toBe(5);
+    expect(cards[1].querySelectorAll('a.action').length).toBe(5);
   });
 });

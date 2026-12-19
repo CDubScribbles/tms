@@ -3,6 +3,9 @@
  * replaced the 170-byte starter stylesheet with a full global theme.
  * Every page already uses plain elements (h1, form, label, input, select, textarea, button, table, p),
  * so styling those elements here styles all six task pages at once without changing their logic.
+ *
+ * Sprint 4 UI polish (Clifford Smith, 12/19/2026): small global touches, added at the END of this file
+ * (see "Sprint 4 UI polish" below): gold accent under headings, button shadow and hover, table row hover.
  */
 
 /* Week 8 fix: one set of colors and sizes in one place */
@@ -184,4 +187,27 @@ code {
 /* Week 8 fix: keep a task ID on one line so it is easy to copy (the table scrolls sideways on narrow screens) */
 td code {
   white-space: nowrap;
+}
+
+/* Sprint 4 UI polish: short gold bar under every page heading, matching the gold brand marker and active link */
+h1::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  background: #f2b705;
+}
+
+/* Sprint 4 UI polish: buttons get a light shadow and a smooth color change on hover */
+button,
+a.button {
+  box-shadow: 0 1px 2px rgba(27, 37, 64, 0.2);
+  transition: background-color 0.15s ease;
+}
+
+/* Sprint 4 UI polish: highlight the table row under the mouse so long lists are easier to follow */
+tbody tr:hover {
+  background: #eef2ff;
 }

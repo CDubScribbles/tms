@@ -15,6 +15,14 @@
  *
  * Sprint 4, Student C (Clifford Smith, 12/19/2026):
  *   8. Added a Search Projects link to the navigation bar (to /projects/search).
+ *
+ * Sprint 4 UI polish (Clifford Smith, 12/19/2026):
+ *   9. Grouped the navigation into Home, Tasks and Projects with small group labels
+ *      (same links in the same order, so every link and test that relies on them still works).
+ *  10. Renamed the Projects link to All Projects so it matches All Tasks.
+ *  11. The header is now two rows (brand, then navigation) with a gradient and a gold brand marker;
+ *      the group labels separate the groups, and the link side padding is slightly tighter.
+ *  12. Added a soft shadow to the white page card.
  */
 
 import { Component } from '@angular/core';
@@ -30,25 +38,38 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     <div class="container">
       <header class="site-header">
         <div class="brand">Task Management System</div>
+        <!-- Sprint 4 UI polish: links are grouped under Home, Tasks and Projects (same order as before) -->
         <nav aria-label="Main navigation">
           <ul>
             <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
-            <li><a routerLink="/tasks" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All Tasks</a></li>
-            <li><a routerLink="/tasks/create" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Create Task</a></li>
-            <li><a routerLink="/tasks/read" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Read Task</a></li>
-            <li><a routerLink="/tasks/search" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Search Tasks</a></li>
-            <li><a routerLink="/tasks/delete" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Delete Task</a></li>
-            <!-- Sprint 3, Student C: link to the project list -->
-            <li><a routerLink="/projects" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Projects</a></li>
-            <!-- Sprint 3, Student A: link to create a project -->
-            <li><a routerLink="/projects/create" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Create Project</a></li>
-            <!-- Sprint 3 integration: Student B's Read Project page had a route but no nav link -->
-            <li><a routerLink="/projects/read" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Read Project</a></li>
-            <!-- Sprint 4, Student A: Update an existing project -->
-            <li><a routerLink="/projects/update" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Update Project</a></li>
-            <!-- Sprint 4, Student C: Search projects by name -->
-            <li><a routerLink="/projects/search" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Search Projects</a></li>
           </ul>
+          <!-- Sprint 4 UI polish: Tasks group (All Tasks, Create, Read, Search, Delete) -->
+          <div class="nav-group" role="group" aria-labelledby="nav-tasks-label">
+            <span class="nav-group-label" id="nav-tasks-label">Tasks</span>
+            <ul>
+              <li><a routerLink="/tasks" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All Tasks</a></li>
+              <li><a routerLink="/tasks/create" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Create Task</a></li>
+              <li><a routerLink="/tasks/read" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Read Task</a></li>
+              <li><a routerLink="/tasks/search" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Search Tasks</a></li>
+              <li><a routerLink="/tasks/delete" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Delete Task</a></li>
+            </ul>
+          </div>
+          <!-- Sprint 4 UI polish: Projects group (All Projects, Create, Read, Update, Search) -->
+          <div class="nav-group" role="group" aria-labelledby="nav-projects-label">
+            <span class="nav-group-label" id="nav-projects-label">Projects</span>
+            <ul>
+              <!-- Sprint 3, Student C: link to the project list (Sprint 4 UI polish: label changed from Projects to All Projects) -->
+              <li><a routerLink="/projects" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All Projects</a></li>
+              <!-- Sprint 3, Student A: link to create a project -->
+              <li><a routerLink="/projects/create" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Create Project</a></li>
+              <!-- Sprint 3 integration: Student B's Read Project page had a route but no nav link -->
+              <li><a routerLink="/projects/read" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Read Project</a></li>
+              <!-- Sprint 4, Student A: Update an existing project -->
+              <li><a routerLink="/projects/update" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Update Project</a></li>
+              <!-- Sprint 4, Student C: Search projects by name -->
+              <li><a routerLink="/projects/search" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Search Projects</a></li>
+            </ul>
+          </div>
         </nav>
       </header>
       <main id="main-content">
@@ -70,21 +91,60 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
       margin: 0 auto;
     }
 
+    /* Sprint 4 UI polish: two-row header (brand on top, navigation below) with a soft gradient */
     .site-header {
-      background-color: #1b2540;
+      background: linear-gradient(135deg, #1b2540 0%, #2c3a63 100%);
       color: #fff;
-      padding: 0.75rem 1.5rem;
+      padding: 0.9rem 1.5rem 0.7rem;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 1.5rem;
+      flex-direction: column;
+      gap: 0.6rem;
+      box-shadow: 0 2px 8px rgba(27, 37, 64, 0.25);
     }
 
     .brand {
-      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 0.02em;
+    }
+
+    /* Sprint 4 UI polish: small gold square in front of the brand name (decorative only) */
+    .brand::before {
+      content: '';
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 3px;
+      background-color: #f2b705;
+    }
+
+    /* Sprint 4 UI polish: navigation row with a faint divider line above it; groups sit side by side and wrap on narrow screens */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 1.25rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Sprint 4 UI polish: one group = a small gold label followed by its links.
+       The label itself separates the groups, so a group that wraps to a second row still starts cleanly. */
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.6rem;
+    }
+
+    .nav-group-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f2b705;
     }
 
     nav ul {
@@ -98,7 +158,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
     nav a {
       display: block;
-      padding: 0.45rem 0.8rem;
+      /* Sprint 4 UI polish: side padding trimmed from 0.8rem to 0.65rem so more links fit on one row */
+      padding: 0.45rem 0.65rem;
       color: #dbe3ff;
       text-decoration: none;
       border-radius: 6px;
@@ -131,6 +192,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
       border-radius: 8px;
       padding: 1.5rem;
       overflow-x: auto;
+      /* Sprint 4 UI polish: soft shadow so the page card lifts off the background */
+      box-shadow: 0 1px 3px rgba(27, 37, 64, 0.08), 0 6px 16px rgba(27, 37, 64, 0.06);
     }
 
     .site-footer {

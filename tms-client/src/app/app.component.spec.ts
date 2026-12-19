@@ -6,6 +6,7 @@
  *   3. Added a test that every task page has a working link in the navigation bar.
  * Sprint 3, Student C (12/12/2026): the nav test now also expects the Projects link.
  * Sprint 4, Student C (12/19/2026): and the Search Projects link.
+ * Sprint 4 UI polish (12/19/2026): added a test that the links are grouped under Tasks and Projects.
  */
 
 import { TestBed } from '@angular/core/testing';
@@ -62,5 +63,20 @@ describe('AppComponent', () => {
       '/projects/update', // Sprint 4 integration: nav link for Student A's Update Project page
       '/projects/search' // Sprint 4, Student C: nav link for the Search Projects page
     ]);
+  });
+
+  // Sprint 4 UI polish: new test for the grouped navigation (Tasks group and Projects group, five links each)
+  it('should group the navigation links under Tasks and Projects', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const nav = fixture.nativeElement as HTMLElement;
+
+    const labels = Array.from(nav.querySelectorAll('.nav-group-label')).map((l) => l.textContent?.trim());
+    expect(labels).toEqual(['Tasks', 'Projects']);
+
+    const groups = nav.querySelectorAll('.nav-group');
+    expect(groups.length).toBe(2);
+    expect(groups[0].querySelectorAll('a').length).toBe(5);
+    expect(groups[1].querySelectorAll('a').length).toBe(5);
   });
 });

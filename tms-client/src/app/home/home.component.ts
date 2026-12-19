@@ -10,6 +10,13 @@
  *   5. Added Create Project and Read Project links to the feature list.
  * Sprint 4, Student C (Clifford Smith, 12/19/2026):
  *   6. Added a Search Projects link to the feature list.
+ * Sprint 4 UI polish (Clifford Smith, 12/19/2026):
+ *   7. The bulleted list of links is now two cards, Tasks and Projects, each with its own actions.
+ *      Every link, its destination and its order are unchanged, and the wrapper keeps the
+ *      "feature-list" class, so the existing link test still checks them.
+ *   8. Replaced the old list and status styles with card, action and status styles.
+ *   9. The API status line is now a small status pill. The request behind it is unchanged.
+ *  10. The first word of each action description now starts with a capital letter.
  */
 
 import { Component } from '@angular/core';
@@ -24,40 +31,110 @@ import { environment } from '../../environments/environment';
   imports: [RouterLink],
   template: `
     <h1>Welcome to the Task Management System</h1>
-    <p>
-      Create, view, update, search and delete tasks. Pick a feature below to get started.
+    <p class="lead">
+      Create, view, update, search and delete tasks and projects. Pick a feature below to get started.
     </p>
 
-    <h2>What you can do</h2>
-    <ul class="feature-list">
-      <li><a routerLink="/tasks">All Tasks</a> &ndash; see every task, with an Edit link on each row to update it</li>
-      <li><a routerLink="/tasks/create">Create Task</a> &ndash; add a new task</li>
-      <li><a routerLink="/tasks/read">Read Task</a> &ndash; look up one task by its ID</li>
-      <li><a routerLink="/tasks/search">Search Tasks</a> &ndash; find tasks by title, status, priority or project</li>
-      <li><a routerLink="/tasks/delete">Delete Task</a> &ndash; remove a task by its ID, with a confirmation step</li>
-      <!-- Sprint 3, Student C -->
-      <li><a routerLink="/projects">Projects</a> &ndash; see every project with its start and end dates</li>
-      <!-- Sprint 3 integration: links for the Create Project and Read Project pages -->
-      <li><a routerLink="/projects/create">Create Project</a> &ndash; add a new project</li>
-      <li><a routerLink="/projects/read">Read Project</a> &ndash; look up one project by its project ID</li>
-      <!-- Sprint 4, Student A: link to the Update Project page -->
-      <li><a routerLink="/projects/update">Update Project</a> &ndash; find and update an existing project by its project ID</li>
-      <!-- Sprint 4, Student C: link to the Search Projects page -->
-      <li><a routerLink="/projects/search">Search Projects</a> &ndash; find projects by name</li>
-    </ul>
+    <!-- Sprint 4 UI polish: the two feature areas side by side. The wrapper keeps the feature-list class. -->
+    <div class="feature-list">
+      <section class="feature-card" aria-labelledby="home-tasks-heading">
+        <h2 id="home-tasks-heading">Tasks</h2>
+        <p class="card-intro">Create, find and manage individual tasks.</p>
+        <a class="action" routerLink="/tasks"><strong>All Tasks</strong><span>See every task, with an Edit link on each row to update it</span></a>
+        <a class="action" routerLink="/tasks/create"><strong>Create Task</strong><span>Add a new task</span></a>
+        <a class="action" routerLink="/tasks/read"><strong>Read Task</strong><span>Look up one task by its ID</span></a>
+        <a class="action" routerLink="/tasks/search"><strong>Search Tasks</strong><span>Find tasks by title, status, priority or project</span></a>
+        <a class="action" routerLink="/tasks/delete"><strong>Delete Task</strong><span>Remove a task by its ID, with a confirmation step</span></a>
+      </section>
+
+      <section class="feature-card" aria-labelledby="home-projects-heading">
+        <h2 id="home-projects-heading">Projects</h2>
+        <p class="card-intro">Organize the work that your tasks belong to.</p>
+        <!-- Sprint 3, Student C -->
+        <a class="action" routerLink="/projects"><strong>All Projects</strong><span>See every project with its start and end dates</span></a>
+        <!-- Sprint 3 integration: links for the Create Project and Read Project pages -->
+        <a class="action" routerLink="/projects/create"><strong>Create Project</strong><span>Add a new project</span></a>
+        <a class="action" routerLink="/projects/read"><strong>Read Project</strong><span>Look up one project by its project ID</span></a>
+        <!-- Sprint 4, Student A: link to the Update Project page -->
+        <a class="action" routerLink="/projects/update"><strong>Update Project</strong><span>Find and update an existing project by its project ID</span></a>
+        <!-- Sprint 4, Student C: link to the Search Projects page -->
+        <a class="action" routerLink="/projects/search"><strong>Search Projects</strong><span>Find projects by name</span></a>
+      </section>
+    </div>
 
     <p class="api-status">
       <strong>API status:</strong> {{ serverMessage || 'Checking the server...' }}
     </p>
   `,
-  // Week 8 fix: small spacing rules for the feature list and status line
+  // Sprint 4 UI polish: card grid, action rows and status line (replaces the Week 8 list and status styles)
   styles: `
-    .feature-list li {
-      margin-bottom: 0.4rem;
+    .lead {
+      color: #5b6579;
+      font-size: 1.05rem;
+      max-width: 40rem;
     }
 
-    .api-status {
+    /* Two cards side by side; they stack into one column on narrow screens */
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      gap: 1.25rem;
       margin-top: 1.5rem;
+    }
+
+    .feature-card {
+      background: #f8f9fc;
+      border: 1px solid #d5dbe7;
+      border-top: 4px solid #f2b705;
+      border-radius: 8px;
+      padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .feature-card h2 {
+      margin: 0 0 0.25rem;
+    }
+
+    .card-intro {
+      margin: 0 0 0.75rem;
+      color: #5b6579;
+    }
+
+    /* Each feature is one clickable row: bold name, then a short description underneath */
+    .action {
+      display: block;
+      margin-top: 0.4rem;
+      padding: 0.55rem 0.8rem;
+      background: #fff;
+      border: 1px solid #d5dbe7;
+      border-radius: 6px;
+      color: #1d2433;
+      text-decoration: none;
+    }
+
+    .action strong {
+      display: block;
+      color: #2f4fcf;
+    }
+
+    .action span {
+      display: block;
+      font-size: 0.9rem;
+      color: #5b6579;
+    }
+
+    .action:hover {
+      border-color: #2f4fcf;
+      background: #eef2ff;
+    }
+
+    /* The API status line is a small pill under the cards */
+    .api-status {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.3rem 0.8rem;
+      background: #e8ecf6;
+      border-radius: 999px;
+      font-size: 0.9rem;
       color: #5b6579;
     }
   `
