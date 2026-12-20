@@ -4,6 +4,9 @@
  * Date: 12/19/2026
  * Description: Unit tests for the Delete Project API
  *              (Sprint 4, Student B).
+ *
+ * Sprint 4 integration (Clifford Smith, 12/20/2026): the route now also deletes the project's tasks,
+ * so the Task model is mocked too, and three tests cover the task deletion.
  */
 
 const request = require('supertest');
@@ -13,7 +16,13 @@ jest.mock('../../../src/models/project', () => ({
   findOneAndDelete: jest.fn()
 }));
 
+// Sprint 4 integration: mock the Task model for the same reason
+jest.mock('../../../src/models/task', () => ({
+  deleteMany: jest.fn()
+}));
+
 const Project = require('../../../src/models/project');
+const Task = require('../../../src/models/task');
 const app = require('../../../src/app');
 
 describe('DELETE /api/projects/:projectId', () => {
@@ -28,6 +37,8 @@ describe('DELETE /api/projects/:projectId', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    // Sprint 4 integration: by default the project has no tasks to delete
+    Task.deleteMany.mockResolvedValue({ deletedCount: 0 });
   });
 
   // Test 1: Successfully delete a project by its numeric projectId
@@ -69,5 +80,38 @@ describe('DELETE /api/projects/:projectId', () => {
 
     expect(response.status).toBe(500);
     expect(response.body.message).toBe('Database failure');
+  });
+
+  // Sprint 4 integration, Test 5: delete the tasks that belong to the project
+  it('should delete the tasks that belong to the project', async () => {
+    Project.findOneAndDelete.mockResolvedValue(mockProject);
+    Task.deleteMany.mockResolvedValue({ deletedCount: 3 });
+
+    const response = await request(app).delete('/api/projects/1000');
+
+    expect(response.status).toBe(200);
+    expect(response.body.deletedTasks).toBe(3);
+    expect(Task.deleteMany).toHaveBeenCalledWith({ projectId: 1000 });
+  });
+
+  // Sprint 4 integration, Test 6: do not touch any tasks when the project does not exist
+  it('should not delete any tasks when the project is not found', async () => {
+    Project.findOneAndDelete.mockResolvedValue(null);
+
+    const response = await request(app).delete('/api/projects/9999');
+
+    expect(response.status).toBe(404);
+    expect(Task.deleteMany).not.toHaveBeenCalled();
+  });
+
+  // Sprint 4 integration, Test 7: return 500 when deleting the tasks fails
+  it('should return 500 when deleting the tasks fails', async () => {
+    Project.findOneAndDelete.mockResolvedValue(mockProject);
+    Task.deleteMany.mockRejectedValue(new Error('Task delete failure'));
+
+    const response = await request(app).delete('/api/projects/1000');
+
+    expect(response.status).toBe(500);
+    expect(response.body.message).toBe('Task delete failure');
   });
 });

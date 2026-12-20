@@ -5,6 +5,7 @@
  * Description: Component for deleting a project by ID.
  *
  * Sprint 4, Student B: Implement Delete Project component.
+ * Sprint 4 integration (Clifford Smith, 12/20/2026): the confirmation question now says the project's tasks are deleted too.
  */
 
 import { Component, inject } from '@angular/core';
@@ -40,7 +41,7 @@ import { environment } from '../../../environments/environment';
 
     @if (showConfirmation) {
       <div>
-        <p>Are you sure you want to delete this project?</p>
+        <p>Are you sure you want to delete this project and all of its tasks?</p>
 
         <button
           type="button"

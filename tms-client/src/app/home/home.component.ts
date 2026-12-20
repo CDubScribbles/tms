@@ -17,6 +17,8 @@
  *   8. Replaced the old list and status styles with card, action and status styles.
  *   9. The API status line is now a small status pill. The request behind it is unchanged.
  *  10. The first word of each action description now starts with a capital letter.
+ * Sprint 4 integration (Clifford Smith, 12/20/2026):
+ *  11. Added the Delete Project action to the Projects card.
  */
 
 import { Component } from '@angular/core';
@@ -59,6 +61,8 @@ import { environment } from '../../environments/environment';
         <a class="action" routerLink="/projects/update"><strong>Update Project</strong><span>Find and update an existing project by its project ID</span></a>
         <!-- Sprint 4, Student C: link to the Search Projects page -->
         <a class="action" routerLink="/projects/search"><strong>Search Projects</strong><span>Find projects by name</span></a>
+        <!-- Sprint 4 integration: link to the Delete Project page (Student B) -->
+        <a class="action" routerLink="/projects/delete"><strong>Delete Project</strong><span>Remove a project and its tasks by project ID, with a confirmation step</span></a>
       </section>
     </div>
 

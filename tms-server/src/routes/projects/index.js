@@ -9,10 +9,15 @@
  *
  * Sprint 4, Student C (Clifford Smith, 12/19/2026):
  *   Added GET /api/projects/search (search projects by name), placed ABOVE GET /:projectId on purpose.
+ *
+ * Sprint 4 integration (Clifford Smith, 12/20/2026):
+ *   DELETE /api/projects/:projectId now also deletes every task that belongs to the project (TDD Story 9).
  */
 
 const express = require('express');
 const Project = require('../../models/project');
+// Sprint 4 integration: the Task model, so deleting a project can also delete its tasks
+const Task = require('../../models/task');
 
 const router = express.Router();
 
@@ -246,8 +251,12 @@ router.delete('/:projectId', async (req, res, next) => {
       return next(createError(404, 'Project not found.'));
     }
 
+    // Sprint 4 integration (TDD Story 9): delete every task that belongs to this project
+    const taskResult = await Task.deleteMany({ projectId: Number(projectId) });
+
     return res.status(200).json({
-      message: 'Project deleted successfully.'
+      message: 'Project deleted successfully.',
+      deletedTasks: taskResult.deletedCount
     });
   } catch (error) {
     // Send unexpected database errors to the shared error handler
