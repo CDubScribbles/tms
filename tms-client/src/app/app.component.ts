@@ -68,6 +68,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
               <li><a routerLink="/projects/update" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Update Project</a></li>
               <!-- Sprint 4, Student C: Search projects by name -->
               <li><a routerLink="/projects/search" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Search Projects</a></li>
+              <!-- Sprint 4, Student B: Delete a project -->
+              <li><a routerLink="/projects/delete" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Delete Project</a></li>
             </ul>
           </div>
         </nav>

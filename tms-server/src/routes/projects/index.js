@@ -226,4 +226,33 @@ router.put('/:projectId', async (req, res, next) => {
   }
 });
 
+// Sprint 4, Student B: DELETE /api/projects/:projectId - Delete a project
+router.delete('/:projectId', async (req, res, next) => {
+  try {
+    const { projectId } = req.params;
+
+    // Validate the project ID
+    if (!/^\d+$/.test(projectId)) {
+      return next(createError(400, 'Invalid project ID.'));
+    }
+
+    // Find and delete the project using its numeric projectId
+    const project = await Project.findOneAndDelete({
+      projectId: Number(projectId)
+    });
+
+    // Return 404 if the project does not exist
+    if (!project) {
+      return next(createError(404, 'Project not found.'));
+    }
+
+    return res.status(200).json({
+      message: 'Project deleted successfully.'
+    });
+  } catch (error) {
+    // Send unexpected database errors to the shared error handler
+    next(error);
+  }
+});
+
 module.exports = router;

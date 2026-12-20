@@ -7,6 +7,7 @@
  * Sprint 3, Student C (12/12/2026): the nav test now also expects the Projects link.
  * Sprint 4, Student C (12/19/2026): and the Search Projects link.
  * Sprint 4 UI polish (12/19/2026): added a test that the links are grouped under Tasks and Projects.
+ * Sprint 4, Student B (12/19/2026): added the Delete Project navigation link to the nav test.
  */
 
 import { TestBed } from '@angular/core/testing';
@@ -61,11 +62,12 @@ describe('AppComponent', () => {
       '/projects/create',
       '/projects/read', // Sprint 3 integration: nav link for Student B's Read Project page
       '/projects/update', // Sprint 4 integration: nav link for Student A's Update Project page
-      '/projects/search' // Sprint 4, Student C: nav link for the Search Projects page
+      '/projects/search', // Sprint 4, Student C: nav link for the Search Projects page
+      '/projects/delete' // Sprint 4, Student B: nav link for the Delete Project page
     ]);
   });
 
-  // Sprint 4 UI polish: new test for the grouped navigation (Tasks group and Projects group, five links each)
+  // Sprint 4 UI polish: new test for the grouped navigation (Tasks group and Projects group)
   it('should group the navigation links under Tasks and Projects', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
@@ -77,6 +79,6 @@ describe('AppComponent', () => {
     const groups = nav.querySelectorAll('.nav-group');
     expect(groups.length).toBe(2);
     expect(groups[0].querySelectorAll('a').length).toBe(5);
-    expect(groups[1].querySelectorAll('a').length).toBe(5);
+    expect(groups[1].querySelectorAll('a').length).toBe(6);
   });
 });
